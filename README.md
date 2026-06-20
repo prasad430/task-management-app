@@ -28,7 +28,8 @@ A full‑stack **Task Management Application** where users can **add, view, edit
 | **Enhanced UX** | Modal dialog for add/edit (no separate page), Snackbar feedback on every operation |
 | **Status indicator** | Completed tasks get strikethrough + tinted row (CSS) |
 | **Priority** | Badge (Chip) **and** progress bar (LinearProgress) per task |
-| **Filtering** | All / Pending / Completed toggle + live stats |
+| **Filtering** | All / Active / Done segmented filter + live stats |
+| **Visual identity** | "Momentum" design: teal/persimmon/jade palette, custom font trio, animated completion-ring hero |
 
 ---
 
@@ -146,12 +147,23 @@ variable (defaults to `http://localhost:5000`) and the `taskId` variable after c
 
 ---
 
-## 🎨 Bootstrap vs Material UI
+## 🎨 Design — the "Momentum" identity
+
+The UI has a deliberate visual identity rather than stock component defaults:
+
+- **Palette:** deep **teal** app bar, warm sage‑gray canvas, **persimmon** accent for actions/high‑priority, **jade** for completion.
+- **Typography:** a three‑face pairing — **Bricolage Grotesque** (display), **Inter** (UI/body), **Space Grotesk** (numerals & the ring percentage), loaded from Google Fonts.
+- **Hero:** an animated **completion‑ring** with a time‑aware greeting — progress is the page's thesis.
+- **Details:** segmented All/Active/Done filter, circular complete toggles, priority rail + pill badges + slim progress bars, and a single staggered load‑in animation (honors `prefers-reduced-motion`).
+
+Tokens live in [`src/theme.js`](frontend/src/theme.js) (MUI theme + component overrides) and [`styles/globals.css`](frontend/styles/globals.css) (CSS custom properties).
+
+### Bootstrap vs Material UI
 
 Both libraries are used intentionally to demonstrate proficiency:
 
-- **Bootstrap** powers the responsive grid (`Container`/`Row`/`Col`), the top **Navbar**, and the **Alert** error banner.
-- **Material UI** powers the data **Table**, the **modal Dialog** add/edit form and its form controls, **Snackbar** feedback, priority **Chips**, and **LinearProgress** bars.
+- **Bootstrap** powers the responsive `Container`, the top **Navbar**, and the **Alert** error banner (plus its grid utilities); the hero/stat layout uses CSS flexbox.
+- **Material UI** powers the data **Table**, the **modal Dialog** add/edit form and its form controls, **Snackbar** feedback, the completion **ring** (`CircularProgress`), and the themed buttons/toggles. Priority badges and progress bars are custom, brand‑colored components.
 
 Emotion's cache is configured with `prepend: true` so the two stylesheets coexist predictably.
 
