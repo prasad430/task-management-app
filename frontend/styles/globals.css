@@ -1,0 +1,67 @@
+/* ---- Global styles & task status indicators ---- */
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background-color: #f4f6f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* App shell uses flexbox so the footer sits at the bottom on short pages. */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1 1 auto;
+}
+
+/* Completed tasks: strike through the title and tint the row.
+   (Required: "Use CSS to visually distinguish completed tasks".) */
+.task-completed .task-title {
+  text-decoration: line-through;
+  color: #6c757d;
+}
+
+.task-row-completed {
+  background-color: #e8f5e9 !important;
+}
+
+.task-row-incomplete:hover,
+.task-row-completed:hover {
+  background-color: #eef3f8 !important;
+}
+
+/* Priority left-border accent on cards/rows. */
+.priority-high {
+  border-left: 6px solid #d32f2f;
+}
+.priority-medium {
+  border-left: 6px solid #ed6c02;
+}
+.priority-low {
+  border-left: 6px solid #2e7d32;
+}
+
+/* Card-based layout used on small screens. */
+.task-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.muted {
+  color: #6c757d;
+}
+
+.text-strike {
+  text-decoration: line-through;
+}
