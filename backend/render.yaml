@@ -1,0 +1,16 @@
+# Render deployment blueprint for the backend.
+# Deploy: push to GitHub, then on Render choose "New +" -> "Blueprint"
+# and point it at this repo, or create a Web Service manually with the
+# build/start commands below and root directory set to "backend".
+services:
+  - type: web
+    name: task-management-backend
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: CORS_ORIGIN
+        value: "*"
