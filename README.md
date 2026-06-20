@@ -70,40 +70,83 @@ Full_stack_Assignment/
 
 ---
 
-## 🚀 Getting Started (Local)
+## 🚀 Getting Started (Local) — run on any laptop
+
+The app has **two parts** that run at the same time in **two terminals**:
+the backend API (port **5000**) and the frontend (port **3000**).
+Start the backend first, then the frontend.
 
 ### Prerequisites
-- Node.js **18+** and npm
 
-### 1. Backend
+- **Node.js 18 or newer** and **npm** (comes with Node) — download: <https://nodejs.org>
+- **Git** (only needed to clone the repo) — <https://git-scm.com>
+- An **internet connection on first run** (to download npm packages and the
+  Google Fonts used by the UI).
+
+Check your versions:
+
+```bash
+node -v      # should print v18.x or higher
+npm -v
+```
+
+### Step 0 — Get the code
+
+```bash
+git clone <your-repo-url> task-management-app
+cd task-management-app
+```
+
+> If you already have the project folder (e.g. a zip), just open a terminal
+> inside it and skip the clone.
+
+### Step 1 — Start the backend (Terminal 1)
 
 ```bash
 cd backend
 npm install
-cp .env.example .env        # optional; defaults work out of the box
-npm run dev                 # or: npm start
+npm start          # or: npm run dev   (auto-restarts on changes)
 ```
 
-The API runs at **http://localhost:5000**.
+Leave this terminal running. The API is now at **http://localhost:5000**.
+Quick check: open <http://localhost:5000/tasks> in a browser — you should see JSON.
 
-Run the endpoint tests:
+> **Optional env file:** defaults work out of the box. To customize, copy
+> `backend/.env.example` to `backend/.env`
+> (Windows PowerShell: `Copy-Item .env.example .env` · macOS/Linux: `cp .env.example .env`).
+
+Run the API tests (optional):
 
 ```bash
 npm test
 ```
 
-### 2. Frontend
+### Step 2 — Start the frontend (Terminal 2)
 
-In a second terminal:
+Open a **second** terminal (keep the backend running in the first):
 
 ```bash
 cd frontend
 npm install
-cp .env.local.example .env.local   # sets NEXT_PUBLIC_API_BASE_URL=http://localhost:5000
 npm run dev
 ```
 
-The app runs at **http://localhost:3000** and talks to the backend automatically.
+Open **http://localhost:3000** in your browser. The frontend automatically
+talks to the backend at `http://localhost:5000` — no configuration needed.
+
+> **Optional env file:** to point the frontend at a different backend URL,
+> copy `frontend/.env.local.example` to `frontend/.env.local` and set
+> `NEXT_PUBLIC_API_BASE_URL`. Not required for local use.
+
+### Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| **"Can't reach the task service"** banner | The backend isn't running. Start it (Step 1) and refresh. |
+| **Port 3000 / 5000 already in use** | Close the program using that port. To use another port instead: frontend → `npm run dev -- -p 3001`; backend → add `PORT=5050` to `backend/.env` (then set `NEXT_PUBLIC_API_BASE_URL=http://localhost:5050` in `frontend/.env.local`). |
+| **`npm install` fails** | Confirm Node is **18+** (`node -v`), check your internet connection, then retry. |
+| **`npm` or `node` not recognized** | Node/npm isn't installed or not on PATH — reinstall from nodejs.org and reopen the terminal. |
+| **Fonts look plain** | The Google Fonts couldn't load (offline/firewall). The app still works; it falls back to a system font. |
 
 ---
 
